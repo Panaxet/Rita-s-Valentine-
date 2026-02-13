@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ХАПФУ 16.0 — ПОЛНЫЙ КОМПЛЕКТ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            user-select: none;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1f0033, #39004d, #1a0028);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 10px;
+            transition: background 0.5s ease;
+        }
+        body.black-bg {
+            background: #000000 !important;
+        }
+        body.shake {
+            animation: shake 0.1s infinite;
+        }
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(-5px, 5px); }
+            50% { transform: translate(5px, -5px); }
+            75% { transform: translate(-3px, -3px); }
+            100% { transform: translate(0, 0); }
+        }
+        .hapfu-float {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: all !important;
+            z-index: 1;
+        }
+        .hapfu-char {
+            position: absolute;
+            font-size: 2rem;
+            font-weight: bold;
+            opacity: 0.25;
+            color: rgba(255,200,255,0.4);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            pointer-events: all !important;
+            z-index: 2;
+            text-shadow: 0 0 5px currentColor;
+        }
+        .hapfu-char.animated {
+            animation: flyHapfu 14s infinite ease-in-out;
+        }
+        .hapfu-char:hover {
+            opacity: 0.8;
+            transform: scale(1.2);
+        }
+        .hapfu-char.hapfu-secret-correct {
+            color: #00ff00 !important;
+            opacity: 1 !important;
+            text-shadow: 0 0 20px lime, 0 0 40px green;
+            animation: glow 1s infinite alternate;
+        }
+        .hapfu-char.hapfu-secret-wrong {
+            color: #ff0000 !important;
+            opacity: 1 !important;
+            text-shadow: 0 0 20px red, 0 0 40px darkred;
+            animation: glow 1s infinite alternate;
+        }
+        .hapfu-particle {
+            position: fixed;
+            color: #ff4444;
+            font-size: 1.5rem;
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 1000000;
+            animation: explode 1s ease-out forwards;
+            text-shadow: 0 0 10px red;
+        }
+        .hapfu-particle.white {
+            color: white;
+            text-shadow: 0 0 20px cyan;
+        }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0.2); opacity: 0; }
+        }
+        @keyframes glow {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.5); }
+        }
+        @keyframes flyHapfu {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .card {
+            background: rgba(25, 0, 35, 0.9);
+            backdrop-filter: blur(12px);
+            border: 3px solid #d46eff;
+            border-radius: 50px;
+            padding: 30px 20px;
+            max-width: 1300px;
+            width: 100%;
+            box-shadow: 0 0 70px #c44aff;
+            text-align: center;
+            z-index: 20;
+            position: relative;
+        }
+        h1 {
+            font-size: 4.5rem;
+            color: white;
+            text-shadow: 0 0 25px magenta, 0 0 50px purple;
+            margin-bottom: 20px;
+            letter-spacing: 6px;
+        }
+        .main-question {
+            font-size: 2.8rem;
+            color: #edb5ff;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        .buttons-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .btn {
+            border: none;
+            border-radius: 50px;
+            padding: 18px 25px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: #330044;
+            color: #f0ccff;
+            border: 2px solid #b266ff;
+            transition: all 0.1s ease;
+            box-shadow: 0 8px 0 #4e0073;
+            min-width: 180px;
+            flex: 0 1 auto;
+        }
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #4e0073;
+        }
+        .btn.small {
+            font-size: 1.5rem;
+            padding: 10px 15px;
+            min-width: 140px;
+        }
+        .btn.yellow {
+            background: #b8860b;
+            border-color: #ffd700;
+            color: black;
+            box-shadow: 0 8px 0 #7a5c00;
+        }
+        .btn.gray {
+            background: #2a2a2a;
+            border-color: #555;
+            color: #aaa;
+            box-shadow: 0 8px 0 #1a1a1a;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        .btn.correct {
+            background: #00aa00 !important;
+            border-color: #00ff00 !important;
+            color: white !important;
+            box-shadow: 0 8px 0 #006600 !important;
+        }
+        .btn.wrong {
+            background: #aa0000 !important;
+            border-color: #ff0000 !important;
+            color: white !important;
+            box-shadow: 0 8px 0 #660000 !important;
+        }
+        .btn.yellow-correct {
+            background: #cccc00 !important;
+            border-color: #ffff00 !important;
+            color: black !important;
+            box-shadow: 0 8px 0 #999900 !important;
+        }
+        .btn.disabled-option {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .btn-blood {
+            background: #8b0000 !important;
+            border-color: #ff0000 !important;
+            color: white !important;
+            text-shadow: 0 0 20px red;
+            box-shadow: 0 0 50px red;
+            transition: all 0.1s ease;
+            z-index: 1000000;
+        }
+        .timer-display {
+            font-size: 3rem;
+            color: #ffaa00;
+            text-shadow: 0 0 20px orange;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            border: 2px solid #ffaa00;
+        }
+        .timer-warning {
+            color: #ff4444;
+            text-shadow: 0 0 20px red;
+        }
+        .message-screen {
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+            border-radius: 80px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(16px);
+            border: 4px solid #ff44ff;
+            z-index: 30;
+            text-align: center;
+        }
+        .huge-text {
+            font-size: 7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 0 0 40px cyan, 0 0 80px blue;
+            color: white;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+        .medium-text {
+            font-size: 3rem;
+            color: #ffdb8e;
+            margin-top: 30px;
+        }
+        .dark-souls {
+            background: black;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bloodAppear 3s ease-out forwards;
+        }
+        .blood-text {
+            font-size: 9rem;
+            color: #8b0000;
+            text-shadow: 0 0 50px red, 0 0 100px #ff4444;
+            position: relative;
+            animation: drip 4s infinite;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .blood-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(139,0,0,0.3) 100%);
+            animation: bloodFlow 3s infinite;
+            pointer-events: none;
+        }
+        .blood-text::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 10%;
+            width: 80%;
+            height: 20px;
+            background: repeating-linear-gradient(90deg, transparent, #8b0000 10px, transparent 20px);
+            animation: dripLine 2s infinite;
+        }
+        @keyframes bloodAppear {
+            0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+            50% { opacity: 0.8; transform: scale(1.1) rotate(2deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        @keyframes drip {
+            0% { transform: translateY(0); }
+            90% { transform: translateY(0); }
+            95% { transform: translateY(10px); }
+            100% { transform: translateY(0); }
+        }
+        @keyframes bloodFlow {
+            0% { opacity: 0; transform: translateY(-100%); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(100%); }
+        }
+        @keyframes dripLine {
+            0% { opacity: 0; transform: scaleX(0.5); }
+            50% { opacity: 1; transform: scaleX(1); }
+            100% { opacity: 0; transform: scaleX(0.5); }
+        }
+        .try-again {
+            position: absolute;
+            bottom: 50px;
+            right: 70px;
+            color: #aaa;
+            font-size: 1.8rem;
+            background: #111;
+            padding: 10px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            border: 2px solid gray;
+            z-index: 10000;
+        }
+        .hidden { display: none !important; }
+
+        .quiz-card {
+            background: #1e002b;
+            padding: 40px;
+            border-radius: 70px;
+            border: 4px solid gold;
+        }
+        .answers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat {
+            color: #ffb3ff;
+            font-size: 2rem;
+            margin: 20px;
+        }
+        .runaway-btn {
+            position: absolute;
+            transition: left 0.08s linear, top 0.08s linear;
+            z-index: 10000;
+            font-size: 2rem;
+            padding: 20px 40px;
+        }
+        .click-counter {
+            color: white;
+            font-size: 3rem;
+            text-shadow: 0 0 20px lime;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10001;
+        }
+        .message-small {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffaa00;
+            font-size: 3.5rem;
+            text-shadow: 0 0 30px red;
+            z-index: 10002;
+            transition: opacity 0.3s;
+            background: rgba(0,0,0,0.7);
+            padding: 20px 40px;
+            border-radius: 60px;
+            border: 3px solid red;
+            text-align: center;
+            white-space: pre-wrap;
+            max-width: 80%;
+        }
+        .timer-number {
+            font-size: 15rem;
+            color: white;
+            text-shadow: 0 0 50px red;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 999999;
+        }
+        .fixed-rita-btn {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10001;
+            background: #ff44aa;
+            border: 3px solid white;
+            color: black;
+            font-size: 2rem;
+            padding: 20px 40px;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 0 30px magenta;
+        }
+        .final-hapfu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            flex-direction: column;
+            animation: epicAppear 1.5s ease-out;
+        }
+        .final-hapfu-text {
+            color: white;
+            font-size: 8rem;
+            font-weight: 900;
+            text-shadow: 0 0 50px cyan, 0 0 100px blue;
+            text-align: center;
+            line-height: 1.4;
+            margin: 20px;
+            animation: pulse 2s infinite;
+        }
+        .final-hapfu-small {
+            color: white;
+            font-size: 4rem;
+            text-shadow: 0 0 30px magenta;
+            margin: 30px;
+        }
+        @keyframes epicAppear {
+            0% { opacity: 0; transform: scale(0.1) rotate(-180deg); filter: blur(20px); }
+            50% { opacity: 0.8; transform: scale(1.2) rotate(10deg); filter: blur(0); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; text-shadow: 0 0 50px cyan, 0 0 100px blue; }
+            50% { transform: scale(1.2); opacity: 0.9; text-shadow: 0 0 100px white, 0 0 200px cyan; }
+            100% { transform: scale(1); opacity: 1; text-shadow: 0 0 50px cyan, 0 0 100px blue; }
+        }
+        .final-try-again {
+            position: fixed;
+            bottom: 50px;
+            right: 70px;
+            color: #aaa;
+            font-size: 2rem;
+            background: #111;
+            padding: 15px 40px;
+            border-radius: 60px;
+            cursor: pointer;
+            border: 2px solid gray;
+            z-index: 100001;
+        }
+        .final-try-again:hover {
+            background: #222;
+            color: white;
+            border-color: white;
+        }
+        .text-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3rem;
+            text-align: center;
+            z-index: 100001;
+            text-shadow: 0 0 20px magenta;
+            background: rgba(0,0,0,0.95);
+            padding: 50px;
+            border-radius: 80px;
+            border: 3px solid #ff44ff;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .text-line {
+            margin: 25px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            font-size: 3.5rem;
+            line-height: 1.4;
+        }
+        .text-line-small {
+            margin: 20px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            font-size: 2.8rem;
+            color: #ffaa00;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .secret-bottom {
+            position: fixed;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffaa00;
+            font-size: 2.5rem;
+            text-align: center;
+            z-index: 100002;
+            background: rgba(0,0,0,0.95);
+            padding: 30px 50px;
+            border-radius: 60px;
+            border: 3px solid #ff44ff;
+            cursor: pointer;
+            box-shadow: 0 0 50px purple;
+            animation: glow 2s infinite;
+        }
+        .secret-input {
+            background: black;
+            border: 3px solid #ff44ff;
+            border-radius: 50px;
+            padding: 50px;
+            text-align: center;
+            z-index: 100000;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2rem;
+            min-width: 500px;
+        }
+        .secret-input input {
+            font-size: 4rem;
+            padding: 20px;
+            width: 200px;
+            text-align: center;
+            border-radius: 40px;
+            border: none;
+            margin: 30px;
+            background: #330044;
+            color: white;
+            border: 2px solid #ff44ff;
+        }
+        .pain-btn {
+            transition: all 0.1s ease;
+            font-size: 2rem;
+            margin: 10px;
+            transform-origin: center;
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000000;
+        }
+        .back-to-menu {
+            position: fixed;
+            bottom: 50px;
+            right: 70px;
+            color: #aaa;
+            font-size: 1.8rem;
+            background: #111;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            border: 2px solid gray;
+            z-index: 100001;
+        }
+        .typewriter {
+            font-family: monospace;
+            white-space: pre-wrap;
+            border-right: 3px solid transparent;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            50% { border-color: white; }
+        }
+    </style>
+</head>
+<body id="mainBody">
+    <div class="hapfu-float" id="hapfuSky"></div>
+    <div id="appContent" style="width:100%; display:flex; justify-content:center;"></div>
+
+    <script>
+        (function() {
+            // ========== СОСТОЯНИЯ ==========
+            let hapfuSasha = false;
+            let hapfuVlad = false;
+            let sashaClickCount = 0;
+            let vladClickCount = 0;
+            
+            // Для секретки
+            let secretCorrectClicks = 0;
+            let secretActive = false;
+            const secretPositions = [];
+
+            const body = document.getElementById('mainBody');
+            const appContent = document.getElementById('appContent');
+            
+            // ========== ПОДКОЛЫ ==========
+            const sashaJokes = [
+                "Саша настолько ХАПФУ, что у него уже иммунитет!",
+                "ХАПФУ в Сашу? Он сам ХАПФУ!",
+                "Это не Саша, это ХАПФУ-терминатор",
+                "Саша ХАПФУкнулся и не может остановиться",
+                "У Саши ХАПФУ-передоз",
+                "Саша под ХАПФУ уже неделю",
+                "Саша — ходячий ХАПФУ-мем",
+                "ХАПФУкнутый Саша вне закона",
+                "Саша в ХАПФУ-коме, не буди",
+                "Саша ХАПФУкнул сам себя",
+                "Осторожно! Саша ХАПФУкнутый и злой"
+            ];
+
+            const vladJokes = [
+                "Влад ХАПФУкнулся в ваху",
+                "У Влада ХАПФУ-зависимость",
+                "Влад под ХАПФУ нагибает в вахе",
+                "ХАПФУкнутый Влад — легенда вахи",
+                "Влад в ХАПФУ-режиме: ваха 24/7"
+            ];
+
+            // ========== ФУНКЦИЯ ПЕЧАТАЮЩЕГОСЯ ТЕКСТА ==========
+            function typeMessage(element, text, speed = 50, callback) {
+                let i = 0;
+                element.classList.add('typewriter');
+                element.textContent = '';
+                
+                function typing() {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typing, speed);
+                    } else {
+                        element.classList.remove('typewriter');
+                        if (callback) callback();
+                    }
+                }
+                typing();
+            }
+
+            // ========== ВЗРЫВ ХАПФУ ==========
+            function explodeHapfu(color = 'red', count = 30) {
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'hapfu-particle';
+                    if (color === 'white') particle.classList.add('white');
+                    particle.innerText = 'ХАПФУ';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    
+                    const x = (Math.random() - 0.5) * 600;
+                    const y = (Math.random() - 0.5) * 600;
+                    particle.style.setProperty('--x', x + 'px');
+                    particle.style.setProperty('--y', y + 'px');
+                    
+                    body.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        if (particle.parentNode) body.removeChild(particle);
+                    }, 1500);
+                }
+            }
+
+            // ========== ЛЕТАЮЩИЕ ХАПФУ ==========
+            function createFloatingHapfu() {
+                const container = document.getElementById('hapfuSky');
+                container.innerHTML = '';
+                secretPositions.length = 0;
+                
+                // 45 летающих ХАПФУ
+                for (let i = 0; i < 45; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'hapfu-char animated';
+                    span.innerText = 'ХАПФУ';
+                    span.setAttribute('data-hapfu-id', i);
+                    span.style.left = Math.random() * 100 + '%';
+                    span.style.top = Math.random() * 100 + '%';
+                    span.style.fontSize = (Math.random() * 40 + 20) + 'px';
+                    span.style.animationDelay = (Math.random() * 6) + 's';
+                    span.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                    span.style.opacity = Math.random() * 0.4 + 0.2;
+                    
+                    span.onclick = (e) => {
+                        if (secretActive) return;
+                        if (!document.getElementById('mainCard')) return;
+                        
+                        const isCorrect = span.getAttribute('data-secret') === 'true';
+                        
+                        if (isCorrect && !span.classList.contains('hapfu-secret-correct')) {
+                            span.classList.add('hapfu-secret-correct');
+                            secretCorrectClicks++;
+                            
+                            if (secretCorrectClicks >= 5) {
+                                secretActive = true;
+                                showSecretInput();
+                            }
+                        } else if (!isCorrect && !span.classList.contains('hapfu-secret-wrong')) {
+                            span.classList.add('hapfu-secret-wrong');
+                            setTimeout(() => {
+                                span.classList.remove('hapfu-secret-wrong');
+                            }, 1000);
+                        }
+                    };
+                    
+                    container.appendChild(span);
+                }
+                
+                // 5 статичных ХАПФУ по углам
+                const staticPositions = [
+                    { left: '5%', top: '5%' },
+                    { left: '90%', top: '5%' },
+                    { left: '5%', top: '85%' },
+                    { left: '15%', top: '85%' },
+                    { left: '90%', top: '85%' }
+                ];
+                
+                for (let i = 0; i < 5; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'hapfu-char';
+                    span.innerText = 'ХАПФУ';
+                    span.setAttribute('data-hapfu-id', 45 + i);
+                    span.setAttribute('data-secret', 'true');
+                    span.style.left = staticPositions[i].left;
+                    span.style.top = staticPositions[i].top;
+                    span.style.fontSize = (Math.random() * 40 + 20) + 'px';
+                    span.style.opacity = Math.random() * 0.4 + 0.2;
+                    
+                    span.onclick = (e) => {
+                        if (secretActive) return;
+                        if (!document.getElementById('mainCard')) return;
+                        
+                        if (!span.classList.contains('hapfu-secret-correct')) {
+                            span.classList.add('hapfu-secret-correct');
+                            secretCorrectClicks++;
+                            
+                            if (secretCorrectClicks >= 5) {
+                                secretActive = true;
+                                showSecretInput();
+                            }
+                        }
+                    };
+                    
+                    container.appendChild(span);
+                    secretPositions.push(45 + i);
+                }
+            }
+
+            // ========== ПОЛНЫЙ СБРОС ==========
+            function fullReset() {
+                hapfuSasha = false;
+                hapfuVlad = false;
+                sashaClickCount = 0;
+                vladClickCount = 0;
+                secretCorrectClicks = 0;
+                secretActive = false;
+                secretPositions.length = 0;
+                showMainMenu();
+            }
+
+            // ========== ОЧИСТКА ЭКРАНА ==========
+            function clearAll() {
+                while (appContent.firstChild) appContent.removeChild(appContent.firstChild);
+                body.classList.remove('black-bg');
+                body.classList.remove('shake');
+                
+                const elements = document.querySelectorAll('.fixed-rita-btn, .click-counter, .message-small, .timer-number, .final-hapfu, .text-container, .secret-bottom, .final-try-again, .secret-input, .pain-btn, .back-to-menu, .btn-blood, .hapfu-particle, .dark-souls');
+                elements.forEach(el => {
+                    if (el && el.parentNode) el.remove();
+                });
+            }
+
+            // ========== СЕКРЕТНОЕ ОКНО ==========
+            function showSecretInput() {
+                clearAll();
+                body.classList.add('black-bg');
+                
+                const inputDiv = document.createElement('div');
+                inputDiv.className = 'secret-input';
+                inputDiv.innerHTML = `
+                    <h2 style="color:#ff44ff; font-size:3rem;">БАГ?</h2>
+                    <h3 style="color:white; margin:20px;">где баг? какой баг?</h3>
+                    <input type="text" id="secretAnswer" placeholder="?" autofocus>
+                    <button class="btn" id="submitSecret">Проверить</button>
+                `;
+                body.appendChild(inputDiv);
+                
+                const backBtn = document.createElement('div');
+                backBtn.className = 'back-to-menu';
+                backBtn.innerText = '← вернуться в главное меню';
+                backBtn.onclick = () => {
+                    body.removeChild(inputDiv);
+                    body.removeChild(backBtn);
+                    secretCorrectClicks = 0;
+                    secretActive = false;
+                    secretPositions.length = 0;
+                    showMainMenu();
+                };
+                body.appendChild(backBtn);
+                
+                document.getElementById('submitSecret').onclick = () => {
+                    const answer = document.getElementById('secretAnswer').value.trim();
+                    if (answer === '80' || answer === '82') {
+                        body.removeChild(inputDiv);
+                        body.removeChild(backBtn);
+                        showBloodDavid();
+                    } else {
+                        alert('Неправильно! Попробуй еще');
+                    }
+                };
+            }
+            
+            // ========== КРОВАВЫЙ ДАВИД ==========
+            function showBloodDavid() {
+                clearAll();
+                body.classList.add('black-bg');
+                
+                let clickCount = 0;
+                let currentSize = 100;
+                
+                const painMessages = [
+                    'айй, нет не надо Рита',
+                    'АХХ',
+                    'ухх',
+                    'Больно в ноге...эаэавэ',
+                    'я тебя хапфу Рита, не надо, хватит!',
+                    'ааааа',
+                    'нееееееееееет!!!'
+                ];
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message-small';
+                messageDiv.style.top = '30%';
+                body.appendChild(messageDiv);
+                
+                const davidBtn = document.createElement('button');
+                davidBtn.className = 'btn btn-blood';
+                davidBtn.innerText = 'ХАПФУ В ДАВИДА';
+                davidBtn.style.position = 'fixed';
+                davidBtn.style.left = '50%';
+                davidBtn.style.top = '50%';
+                davidBtn.style.transform = 'translate(-50%, -50%)';
+                davidBtn.style.fontSize = currentSize + '%';
+                davidBtn.style.padding = (30 + clickCount * 5) + 'px ' + (60 + clickCount * 10) + 'px';
+                davidBtn.style.zIndex = '1000000';
+                body.appendChild(davidBtn);
+                
+                davidBtn.onclick = () => {
+                    body.classList.add('shake');
+                    setTimeout(() => {
+                        body.classList.remove('shake');
+                    }, 500);
+                    
+                    explodeHapfu('red', 30);
+                    
+                    if (clickCount < painMessages.length) {
+                        typeMessage(messageDiv, painMessages[clickCount], 100);
+                        
+                        currentSize += 150;
+                        davidBtn.style.fontSize = currentSize + '%';
+                        davidBtn.style.padding = (30 + clickCount * 10) + 'px ' + (60 + clickCount * 20) + 'px';
+                        
+                        clickCount++;
+                    }
+                    
+                    const btnRect = davidBtn.getBoundingClientRect();
+                    if (btnRect.width >= window.innerWidth * 0.9 || btnRect.height >= window.innerHeight * 0.9 || clickCount >= painMessages.length) {
+                        for (let i = 0; i < 100; i++) {
+                            setTimeout(() => explodeHapfu('red', 20), i * 30);
+                        }
+                        
+                        setTimeout(() => {
+                            body.removeChild(davidBtn);
+                            body.removeChild(messageDiv);
+                            showFinalVictory();
+                        }, 1000);
+                    }
+                };
+            }
+            
+            // ========== ФИНАЛ ПОБЕДЫ ==========
+            function showFinalVictory() {
+                const finalDiv = document.createElement('div');
+                finalDiv.className = 'final-hapfu';
+                finalDiv.innerHTML = `
+                    <div class="final-hapfu-text">ХАПФУ В ДАВИДА</div>
+                    <div class="final-hapfu-small">давид обхапфукан!</div>
+                    <div class="final-hapfu-small">mission comlite!</div>
+                    <div class="final-hapfu-small">congritilations</div>
+                    <div class="final-hapfu-text" style="font-size:6rem; margin-top:50px;">Победа для РИТЫ!!!</div>
+                `;
+                body.appendChild(finalDiv);
+                
+                for (let i = 0; i < 150; i++) {
+                    setTimeout(() => explodeHapfu('white', 20), i * 20);
+                }
+                
+                const tryAgain = document.createElement('div');
+                tryAgain.className = 'final-try-again';
+                tryAgain.innerText = 'Попробовать еще раз';
+                tryAgain.onclick = () => {
+                    body.removeChild(finalDiv);
+                    body.removeChild(tryAgain);
+                    fullReset();
+                };
+                body.appendChild(tryAgain);
+            }
+
+            // ========== ГЛАВНОЕ МЕНЮ ==========
+            function showMainMenu() {
+                clearAll();
+                body.style.background = 'linear-gradient(145deg, #1f0033, #39004d, #1a0028)';
+                
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.id = 'mainCard';
+                card.innerHTML = `
+                    <h1>ХАПФУ?</h1>
+                    <div class="main-question">Да. Но в кого?</div>
+                    <div class="buttons-row" id="mainRow" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                        <button class="btn" id="btnRita">ХаПфу в Риту</button>
+                        <button class="btn ${hapfuSasha ? 'gray' : ''}" id="btnSasha">хаПфу в Сашу</button>
+                        <button class="btn ${hapfuVlad ? 'gray' : ''}" id="btnVlad">ХаПфу во Влада</button>
+                        <button class="btn" id="btnDavid">ХаПфу в Давида</button>
+                    </div>
+                    <div class="buttons-row" id="extraRow" style="margin-top:10px;">
+                        ${hapfuSasha ? `<button class="btn yellow small" id="extraSasha">Хапфукнуть Сашу ещё</button>` : ''}
+                        ${hapfuVlad ? `<button class="btn yellow small" id="extraVlad">Хапфукнуть Влада ещё</button>` : ''}
+                    </div>
+                `;
+                appContent.appendChild(card);
+
+                document.getElementById('btnRita').addEventListener('click', handleRita);
+                document.getElementById('btnSasha').addEventListener('click', () => {
+                    if (!hapfuSasha) handleSashaFirst();
+                });
+                document.getElementById('btnVlad').addEventListener('click', () => {
+                    if (!hapfuVlad) handleVladFirst();
+                });
+                document.getElementById('btnDavid').addEventListener('click', handleDavid);
+
+                if (hapfuSasha) document.getElementById('extraSasha')?.addEventListener('click', handleExtraSasha);
+                if (hapfuVlad) document.getElementById('extraVlad')?.addEventListener('click', handleExtraVlad);
+                
+                secretCorrectClicks = 0;
+                secretActive = false;
+                secretPositions.length = 0;
+                createFloatingHapfu();
+            }
+
+            // ========== САША ПЕРВЫЙ РАЗ ==========
+            function handleSashaFirst() {
+                hapfuSasha = true;
+                sashaClickCount++;
+                showBigMessage('ХАПФУ В САШУ', 'Молодечик! Верный выбор! Он это породил, значит заслужил', 3500, showMainMenu);
+            }
+
+            // ========== ВЛАД ПЕРВЫЙ РАЗ ==========
+            function handleVladFirst() {
+                hapfuVlad = true;
+                vladClickCount++;
+                showBigMessage('ХАПФУ ВО ВЛАДА', 'Туда этого любителя вахи!!! Умничка!', 3500, showMainMenu);
+            }
+
+            // ========== ДОП. КЛИКИ НА САШУ ==========
+            function handleExtraSasha() {
+                sashaClickCount++;
+                const joke = sashaJokes[Math.floor(Math.random() * sashaJokes.length)];
+                showBigMessage('ХАПФУ В САШУ', joke, 2800, showMainMenu);
+            }
+
+            function handleExtraVlad() {
+                vladClickCount++;
+                const joke = vladJokes[Math.floor(Math.random() * vladJokes.length)];
+                showBigMessage('ХАПФУ ВО ВЛАДА', joke, 2800, showMainMenu);
+            }
+
+            // ========== РИТА (DARK SOULS) ==========
+            function handleRita() {
+                clearAll();
+                body.classList.add('black-bg');
+                
+                const darkDiv = document.createElement('div');
+                darkDiv.className = 'dark-souls';
+                
+                const bloodText = document.createElement('div');
+                bloodText.className = 'blood-text';
+                bloodText.innerText = 'YOU ARE\nHAPFU';
+                
+                darkDiv.appendChild(bloodText);
+                appContent.appendChild(darkDiv);
+                
+                setTimeout(() => {
+                    const tryDiv = document.createElement('div');
+                    tryDiv.className = 'try-again';
+                    tryDiv.innerText = 'new try';
+                    tryDiv.onclick = fullReset;
+                    darkDiv.appendChild(tryDiv);
+                }, 5000);
+            }
+
+            // ========== ДАВИД: ПРОВЕРКА ==========
+            function handleDavid() {
+                clearAll();
+                const confirmCard = document.createElement('div');
+                confirmCard.className = 'card';
+                confirmCard.style.maxWidth = '700px';
+                confirmCard.innerHTML = `
+                    <h2 style="color:white; font-size:3rem;">Ты уверенна?</h2>
+                    <div style="display:flex; gap:30px; justify-content:center; margin:40px 0;">
+                        <button class="btn" id="davidYes">ДА</button>
+                        <button class="btn" id="davidNo">НЕТ</button>
+                    </div>
+                `;
+                appContent.appendChild(confirmCard);
+                document.getElementById('davidYes').onclick = () => {
+                    if (!hapfuSasha || !hapfuVlad) {
+                        clearAll();
+                        const failCard = document.createElement('div');
+                        failCard.className = 'card';
+                        failCard.innerHTML = `
+                            <h2 style="color:#ff8888; font-size:2.5rem;">Более достойный претендент все еще не обхапфукан</h2>
+                            <button class="btn" style="margin-top:30px;" id="backMain">На главную</button>
+                        `;
+                        appContent.appendChild(failCard);
+                        document.getElementById('backMain').onclick = showMainMenu;
+                    } else {
+                        startSecondStage();
+                    }
+                };
+                document.getElementById('davidNo').onclick = showMainMenu;
+            }
+
+            // ========== ВТОРОЙ ЭТАП ==========
+            function startSecondStage() {
+                clearAll();
+                const stageDiv = document.createElement('div');
+                stageDiv.className = 'card';
+                stageDiv.innerHTML = `
+                    <h1 style="font-size:3.5rem;">ТАКС</h1>
+                    <div style="color:#ffb347; font-size:2.8rem;">Алексеевна! Думай лучше!</div>
+                    <div class="buttons-row" style="margin:40px 0;">
+                        <button class="btn" id="ritaStage2">ХаПфу в Риту</button>
+                        <button class="btn" id="davidStage2">ХаПфу в Давида</button>
+                    </div>
+                `;
+                appContent.appendChild(stageDiv);
+                document.getElementById('ritaStage2').onclick = handleRita;
+                document.getElementById('davidStage2').onclick = startQuiz;
+            }
+
+            // ========== 11 ВОПРОСОВ С ТАЙМЕРОМ ==========
+            const questions = [
+                { 
+                    q: "Сколько будет 123 × 456?", 
+                    correct: "56088",
+                    options: ["56088", "56000", "57088", "56080"],
+                    colors: { "56088": "green" }
+                },
+                { 
+                    q: "Решите уравнение: 5x + 8 = 3x + 12", 
+                    correct: "2",
+                    options: ["1", "2", "3", "4"],
+                    colors: { "2": "green" }
+                },
+                { 
+                    q: "В Baldur's Gate 3 кто такая Карлах?", 
+                    correct: ["лучшая девушка на свете", "Чемпианка по самой красивой отрубленной голове"],
+                    options: [
+                        "лучшая девушка на свете",
+                        "Чемпианка по самой красивой отрубленной голове",
+                        "Жена Гейла",
+                        "КрасноПопка"
+                    ],
+                    colors: {
+                        "лучшая девушка на свете": "yellow",
+                        "Чемпианка по самой красивой отрубленной голове": "green"
+                    }
+                },
+                { 
+                    q: "Кто главный злодей в BG3?", 
+                    correct: "Влад который: \"Да не убьет она нас, шли её нахуй!\"",
+                    options: [
+                        "Абсолют",
+                        "найс моды",
+                        "Баал, Миркул и еще челик",
+                        "Влад который: \"Да не убьет она нас, шли её нахуй!\""
+                    ],
+                    colors: {
+                        "Абсолют": "yellow",
+                        "найс моды": "yellow",
+                        "Влад который: \"Да не убьет она нас, шли её нахуй!\"": "green"
+                    }
+                },
+                { 
+                    q: "Какой класс у Шэдоухарт?", 
+                    correct: ["Клирик", "Сексуальный"],
+                    options: ["Клирик", "Воин", "Сексуальный", "Плут"],
+                    colors: {
+                        "Клирик": "yellow",
+                        "Сексуальный": "green"
+                    }
+                },
+                { 
+                    q: "На каком языке программирует Давид?", 
+                    correct: "Python",
+                    options: ["Java", "Python", "C++", "JavaScript"],
+                    colors: { "Python": "green" }
+                },
+                { 
+                    q: "В какую игру СЕЦЧАС играют Влад и Давид и хотят подсадить Саню?", 
+                    correct: "Fallout",
+                    options: ["Fallout", "Ведьмак", "Сталкер", "Dota"],
+                    colors: { "Fallout": "green" }
+                },
+                { 
+                    q: "Кто автор строк \"Я к вам пишу — чего же боле?\"", 
+                    correct: "Пушкин",
+                    options: ["Лермонтов", "Пушкин", "Толстой", "Есенин"],
+                    colors: { "Пушкин": "green" }
+                },
+                { 
+                    q: "Столица Австралии?", 
+                    correct: "Канберра",
+                    options: ["Сидней", "Мельбурн", "Канберра", "Перт"],
+                    colors: { "Канберра": "green" }
+                },
+                { 
+                    q: "Сколько континентов на Земле?", 
+                    correct: "7",
+                    options: ["5", "6", "7", "8"],
+                    colors: { "7": "green" }
+                },
+                { 
+                    q: "ЛУчшая девочка в БГ3?", 
+                    correct: "Минтара",
+                    options: ["Астрарион", "Карлах", "Шедоухарт", "Минтара"],
+                    colors: { "Минтара": "green" },
+                    isSpecial: true
+                }
+            ];
+
+            let currentQuestion = 0;
+            let correctAnswers = 0;
+            let timerInterval = null;
+
+            function startQuiz() {
+                clearAll();
+                currentQuestion = 0;
+                correctAnswers = 0;
+                showQuestion();
+            }
+
+            function showQuestion() {
+                if (currentQuestion >= questions.length) {
+                    endQuiz();
+                    return;
+                }
+                
+                const q = questions[currentQuestion];
+                let timeLeft = 15;
+                let answered = false;
+                
+                const card = document.createElement('div');
+                card.className = 'card quiz-card';
+                
+                const timerDisplay = document.createElement('div');
+                timerDisplay.className = 'timer-display';
+                timerDisplay.innerText = `⏱ ${timeLeft}с`;
+                
+                card.innerHTML = `
+                    <h2 style="color:white; font-size:2.5rem;">Вопрос ${currentQuestion+1}/${questions.length}</h2>
+                    <div style="font-size:2.5rem; color:#ffb3ff; margin:30px;">${q.q}</div>
+                    <div class="answers-grid" id="quizAnswers"></div>
+                `;
+                
+                card.insertBefore(timerDisplay, card.firstChild);
+                appContent.appendChild(card);
+                
+                const answersDiv = document.getElementById('quizAnswers');
+                
+                if (timerInterval) clearInterval(timerInterval);
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerDisplay.innerText = `⏱ ${timeLeft}с`;
+                    
+                    if (timeLeft <= 5) {
+                        timerDisplay.classList.add('timer-warning');
+                    }
+                    
+                    if (timeLeft <= 0 && !answered) {
+                        clearInterval(timerInterval);
+                        answered = true;
+                        currentQuestion++;
+                        clearAll();
+                        showQuestion();
+                    }
+                }, 1000);
+                
+                if (q.isSpecial) {
+                    let mintaraClicked = false;
+                    
+                    q.options.forEach(opt => {
+                        const btn = document.createElement('button');
+                        btn.className = 'btn';
+                        btn.style.fontSize = '1.8rem';
+                        btn.innerText = opt;
+                        
+                        btn.onclick = () => {
+                            if (answered || mintaraClicked) return;
+                            
+                            if (opt === "Минтара") {
+                                answered = true;
+                                mintaraClicked = true;
+                                clearInterval(timerInterval);
+                                btn.classList.add('correct');
+                                correctAnswers++;
+                                
+                                setTimeout(() => {
+                                    currentQuestion++;
+                                    clearAll();
+                                    showQuestion();
+                                }, 500);
+                            } else {
+                                btn.classList.add('wrong');
+                                btn.classList.add('disabled-option');
+                            }
+                        };
+                        
+                        answersDiv.appendChild(btn);
+                    });
+                } else {
+                    q.options.forEach(opt => {
+                        const btn = document.createElement('button');
+                        btn.className = 'btn';
+                        btn.style.fontSize = '1.8rem';
+                        btn.innerText = opt;
+                        
+                        btn.onclick = () => {
+                            if (answered) return;
+                            answered = true;
+                            clearInterval(timerInterval);
+                            
+                            document.querySelectorAll('#quizAnswers .btn').forEach(b => {
+                                b.style.pointerEvents = 'none';
+                            });
+                            
+                            const color = q.colors[opt];
+                            if (color === 'green' || color === 'yellow') {
+                                if (color === 'green') btn.classList.add('correct');
+                                else btn.classList.add('yellow-correct');
+                                correctAnswers++;
+                            } else {
+                                btn.classList.add('wrong');
+                            }
+                            
+                            setTimeout(() => {
+                                currentQuestion++;
+                                clearAll();
+                                showQuestion();
+                            }, 500);
+                        };
+                        
+                        answersDiv.appendChild(btn);
+                    });
+                }
+            }
+
+            function endQuiz() {
+                clearAll();
+                if (timerInterval) clearInterval(timerInterval);
+                
+                const passed = correctAnswers >= 8;
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = passed ? `
+                    <h1 style="font-size:4rem;">ХМММ</h1>
+                    <div style="color:lime; font-size:3rem;">100% сжульничала</div>
+                    <div style="color:gold; font-size:2.5rem;">Ну да ладно, как и обещал</div>
+                    <div class="buttons-row" style="margin:40px 0;">
+                        <button class="btn" id="finalDavid">ХаПфу в Давида</button>
+                        <button class="btn" id="finalRita">одуматься и ХаПфу в Риту</button>
+                    </div>
+                ` : `
+                    <h1 style="color:#ff6666; font-size:5rem;">ПФФФ</h1>
+                    <div style="color:orange; font-size:3rem;">изи хапфу в позорницу</div>
+                    <button class="btn" style="margin-top:50px;" id="gameOverBtn">⭯ Попробовать снова</button>
+                `;
+                appContent.appendChild(card);
+                if (passed) {
+                    document.getElementById('finalRita').onclick = handleRita;
+                    document.getElementById('finalDavid').onclick = startRunawayDavid;
+                } else {
+                    document.getElementById('gameOverBtn').onclick = showMainMenu;
+                }
+            }
+
+            // ========== УБЕГАЮЩИЙ ДАВИД ==========
+            function startRunawayDavid() {
+                clearAll();
+                let clicks = 0;
+                let reverseMode = false;
+                let slowMode = false;
+                let messageTimeout = null;
+                let resetUsed = false;
+                let reverseUsed = false;
+                
+                const ritaBtn = document.createElement('button');
+                ritaBtn.innerText = 'ОДУМАТЬСЯ → ХАПФУ В РИТУ';
+                ritaBtn.className = 'fixed-rita-btn';
+                ritaBtn.onclick = handleRita;
+                body.appendChild(ritaBtn);
+
+                const davidBtn = document.createElement('button');
+                davidBtn.className = 'btn runaway-btn';
+                davidBtn.innerText = 'ХАПФУ В ДАВИДА';
+                davidBtn.style.position = 'absolute';
+                davidBtn.style.left = '40%';
+                davidBtn.style.top = '40%';
+                davidBtn.style.fontSize = '2.5rem';
+                davidBtn.style.padding = '25px 50px';
+                body.appendChild(davidBtn);
+
+                const counterDiv = document.createElement('div');
+                counterDiv.className = 'click-counter';
+                counterDiv.innerText = '0 / 100';
+                body.appendChild(counterDiv);
+
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message-small';
+                body.appendChild(messageDiv);
+
+                const moveBtn = () => {
+                    const maxX = window.innerWidth - 300;
+                    const maxY = window.innerHeight - 200;
+                    const x = Math.random() * maxX;
+                    const y = Math.random() * maxY;
+                    davidBtn.style.left = x + 'px';
+                    davidBtn.style.top = y + 'px';
+                };
+
+                davidBtn.onclick = () => {
+                    if (slowMode) {
+                        clicks += 0.1;
+                        counterDiv.innerText = clicks.toFixed(1) + ' / 100';
+                    } else if (reverseMode) {
+                        clicks--;
+                        counterDiv.innerText = clicks + ' / 100';
+                    } else {
+                        clicks++;
+                        counterDiv.innerText = clicks + ' / 100';
+                    }
+
+                    if (clicks === 40) {
+                        messageDiv.innerText = 'чем ты занимаешься? можно ведь хапфукнуть в себя, это проще)';
+                        if (messageTimeout) clearTimeout(messageTimeout);
+                        messageTimeout = setTimeout(() => {
+                            messageDiv.innerText = '';
+                        }, 5000);
+                    }
+                    
+                    if (clicks === 65) {
+                        messageDiv.innerText = 'Какая ты настырная';
+                        if (messageTimeout) clearTimeout(messageTimeout);
+                        messageTimeout = setTimeout(() => {
+                            messageDiv.innerText = '';
+                        }, 5000);
+                    }
+                    
+                    if (clicks === 80) {
+                        messageDiv.innerText = 'Хватит! перестань!';
+                        if (messageTimeout) clearTimeout(messageTimeout);
+                        messageTimeout = setTimeout(() => {
+                            messageDiv.innerText = '';
+                        }, 5000);
+                    }
+
+                    if (clicks === 30 && !resetUsed && !reverseMode && !slowMode) {
+                        resetUsed = true;
+                        clicks = 0;
+                        counterDiv.innerText = '0 / 100';
+                        messageDiv.innerText = 'ооой как же так я случайно сбросил ой ой ой';
+                        if (messageTimeout) clearTimeout(messageTimeout);
+                        messageTimeout = setTimeout(() => {
+                            messageDiv.innerText = '';
+                        }, 5000);
+                    }
+
+                    if (clicks >= 90 && !reverseMode && !slowMode && !reverseUsed) {
+                        reverseUsed = true;
+                        reverseMode = true;
+                        messageDiv.innerText = 'что то я напутал';
+                        if (messageTimeout) clearTimeout(messageTimeout);
+                        messageTimeout = setTimeout(() => {
+                            messageDiv.innerText = '';
+                        }, 3000);
+                    }
+
+                    if (reverseMode && clicks === 82) {
+                        messageDiv.innerText = 'а все, починил';
+                        if (messageTimeout) clearTimeout(messageTimeout);
+                        messageTimeout = setTimeout(() => {
+                            messageDiv.innerText = '';
+                        }, 3000);
+                    }
+
+                    if (reverseMode && clicks <= 75) {
+                        reverseMode = false;
+                    }
+
+                    if (clicks >= 99 && !slowMode) {
+                        slowMode = true;
+                        clicks = 99;
+                        counterDiv.innerText = '99.0 / 100';
+                        messageDiv.innerText = 'ну все все, не надо Рита, не делай этого';
+                        if (messageTimeout) clearTimeout(messageTimeout);
+                        messageTimeout = setTimeout(() => {
+                            messageDiv.innerText = '';
+                        }, 5000);
+                    }
+
+                    if ((slowMode && clicks >= 100) || (!slowMode && !reverseMode && clicks >= 100)) {
+                        if (davidBtn.parentNode) body.removeChild(davidBtn);
+                        if (counterDiv.parentNode) body.removeChild(counterDiv);
+                        if (ritaBtn.parentNode) body.removeChild(ritaBtn);
+                        if (messageDiv.parentNode) body.removeChild(messageDiv);
+                        startTimer();
+                    } else {
+                        moveBtn();
+                    }
+                };
+
+                for (let i = 0; i < 5; i++) setTimeout(moveBtn, 50);
+            }
+
+            function startTimer() {
+                let seconds = 10;
+                const timerDiv = document.createElement('div');
+                timerDiv.className = 'timer-number';
+                timerDiv.innerText = seconds;
+                body.appendChild(timerDiv);
+
+                const interval = setInterval(() => {
+                    seconds--;
+                    timerDiv.innerText = seconds;
+                    if (seconds <= 0) {
+                        clearInterval(interval);
+                        if (timerDiv.parentNode) body.removeChild(timerDiv);
+                        showEpicFinal();
+                    }
+                }, 1000);
+            }
+
+            function showEpicFinal() {
+                body.classList.add('shake');
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => explodeHapfu('white', 30), i * 30);
+                }
+                
+                setTimeout(() => {
+                    body.classList.remove('shake');
+                    
+                    const finalDiv = document.createElement('div');
+                    finalDiv.className = 'final-hapfu';
+                    
+                    const bigText = document.createElement('div');
+                    bigText.className = 'final-hapfu-text';
+                    bigText.innerText = 'ХАПФУ\nВ РИТУ';
+                    finalDiv.appendChild(bigText);
+                    body.appendChild(finalDiv);
+
+                    setTimeout(() => {
+                        if (finalDiv.parentNode) body.removeChild(finalDiv);
+                        
+                        // Сначала глумливый текст
+                        const mockLines = [
+                            'пффффф пахвапхахахапх',
+                            'ТЫ серьезно думала что все так просто?',
+                            'Что я просто позволю в себя хапфукнуть?',
+                            'пхапхахпахах',
+                            'лооооол'
+                        ];
+                        
+                        const textContainer = document.createElement('div');
+                        textContainer.className = 'text-container';
+                        body.appendChild(textContainer);
+                        
+                        let lineIndex = 0;
+                        const mockInterval = setInterval(() => {
+                            if (lineIndex < mockLines.length) {
+                                const p = document.createElement('div');
+                                p.className = 'text-line';
+                                p.innerText = mockLines[lineIndex];
+                                textContainer.appendChild(p);
+                                lineIndex++;
+                            } else {
+                                clearInterval(mockInterval);
+                                
+                                // Потом секретное сообщение
+                                setTimeout(() => {
+                                    const secretDiv = document.createElement('div');
+                                    secretDiv.className = 'secret-bottom';
+                                    secretDiv.innerHTML = 'Ну ладно, ладно)<br>На самом деле тут есть секретка<br>и ты теоритически способна ее найти,<br>ты же тестестер<br><span style="color:#ff44ff; font-size:3rem;">Но вот сможешь ли?</span>';
+                                    
+                                    secretDiv.onclick = () => {
+                                        body.removeChild(textContainer);
+                                        body.removeChild(secretDiv);
+                                        body.removeChild(tryAgain);
+                                        secretCorrectClicks = 0;
+                                        secretActive = false;
+                                        secretPositions.length = 0;
+                                        showMainMenu();
+                                    };
+                                    
+                                    body.appendChild(secretDiv);
+                                }, 1000);
+                            }
+                        }, 1500);
+                        
+                        const tryAgain = document.createElement('div');
+                        tryAgain.className = 'final-try-again';
+                        tryAgain.innerText = 'Попробовать еще раз';
+                        tryAgain.onclick = () => {
+                            body.removeChild(textContainer);
+                            body.removeChild(tryAgain);
+                            const secretDiv = document.querySelector('.secret-bottom');
+                            if (secretDiv) body.removeChild(secretDiv);
+                            fullReset();
+                        };
+                        body.appendChild(tryAgain);
+                        
+                    }, 3000);
+                }, 1500);
+            }
+
+            function showBigMessage(line1, line2, duration, callback) {
+                clearAll();
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'message-screen';
+                msgDiv.innerHTML = `<div class="huge-text">${line1}</div><div class="medium-text">${line2}</div>`;
+                appContent.appendChild(msgDiv);
+                setTimeout(() => {
+                    if (callback) callback();
+                }, duration);
+            }
+
+            // СТАРТ
+            showMainMenu();
+        })();
+    </script>
+</body>
+</html>
